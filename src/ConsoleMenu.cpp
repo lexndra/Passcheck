@@ -16,10 +16,8 @@ void ConsoleMenu::Run()
 {
     while (true) {
         ShowMainMenu();
-
         try {
             const int choice = ReadInteger("Выберите действие: ");
-
             switch (choice) {
                 case 1:
                     GeneratePassword();
@@ -43,13 +41,13 @@ void ConsoleMenu::Run()
                     std::cout << "Работа программы завершена.\n";
                     return;
                 default:
-                    std::cout << "Неверный пункт меню.\n";
+                    std::cout<< "Неверный пункт меню.\n";
             }
         } catch (const InputClosed&) {
             std::cout << "\nРабота программы завершена.\n";
             return;
         } catch (const std::exception& iException) {
-            std::cout << "Ошибка: " << iException.what() << '\n';
+            std::cout <<"Ошибка: " << iException.what() << '\n';
         }
     }
 }
@@ -62,7 +60,6 @@ void ConsoleMenu::ShowMainMenu() const
         << "СИСТЕМА ГЕНЕРАЦИИ И ОЦЕНКИ НАДЁЖНОСТИ ПАРОЛЕЙ\n";
 
     PrintSeparator();
-
     std::cout
         << "1. Сгенерировать пароль\n"
         << "2. Сгенерировать несколько паролей\n"
@@ -78,7 +75,6 @@ void ConsoleMenu::ShowMainMenu() const
 void ConsoleMenu::GeneratePassword() const
 {
     const std::string password = _generator.Generate(_settings);
-
     PrintSeparator();
 
     std::cout << "Сгенерированный пароль: "
@@ -103,7 +99,6 @@ void ConsoleMenu::GenerateMultiplePasswords() const
     std::cout << "Сгенерированные пароли:\n";
 
     std::size_t number = 1;
-
     for (const std::string& password : passwords) {
         const PasswordAnalysis analysis =
             _evaluator.Evaluate(password);
@@ -119,10 +114,8 @@ void ConsoleMenu::EvaluatePassword() const
 {
     const std::string password =
         ReadString("Введите пароль для проверки: ");
-
     const PasswordAnalysis analysis =
         _evaluator.Evaluate(password);
-
     PrintAnalysis(analysis);
     PrintRecommendations(analysis);
 }
@@ -131,13 +124,10 @@ void ConsoleMenu::ComparePasswords() const
 {
     const std::string firstPassword =
         ReadString("Введите первый пароль: ");
-
     const std::string secondPassword =
         ReadString("Введите второй пароль: ");
-
     const PasswordAnalysis firstAnalysis =
         _evaluator.Evaluate(firstPassword);
-
     const PasswordAnalysis secondAnalysis =
         _evaluator.Evaluate(secondPassword);
 
@@ -332,11 +322,9 @@ void ConsoleMenu::PrintRecommendations(
         _recommendationGenerator.Generate(iAnalysis);
 
     PrintSeparator();
-
     std::cout << "РЕКОМЕНДАЦИИ\n";
 
     std::size_t number = 1;
-
     for (const std::string& recommendation : recommendations) {
         std::cout << number++ << ". "
                   << recommendation << '\n';
@@ -349,16 +337,12 @@ std::string ConsoleMenu::GetStrengthName(
     switch (iStrength) {
         case PasswordStrength::VeryWeak:
             return "Очень слабый";
-
         case PasswordStrength::Weak:
             return "Слабый";
-
         case PasswordStrength::Medium:
             return "Средний";
-
         case PasswordStrength::Strong:
             return "Надёжный";
-
         case PasswordStrength::VeryStrong:
             return "Очень надёжный";
     }
@@ -389,14 +373,12 @@ int ConsoleMenu::ReadInteger(
         std::cout << "Ошибка ввода. Введите целое число.\n";
     }
 }
-
 std::string ConsoleMenu::ReadString(
     const std::string& iMessage)
 {
     std::cout << iMessage;
 
     std::string input;
-
     if (!std::getline(std::cin, input)) {
         throw InputClosed();
     }
