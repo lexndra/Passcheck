@@ -7,23 +7,23 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_library(PasswordCore STATIC
-    PasswordSettings.cpp
-    PasswordGenerator.cpp
-    PasswordEvaluator.cpp
-    PasswordRules.cpp
-    PasswordDictionary.cpp
-    RecommendationGenerator.cpp
+    src/PasswordSettings.cpp
+    src/PasswordGenerator.cpp
+    src/PasswordEvaluator.cpp
+    src/PasswordRules.cpp
+    src/PasswordDictionary.cpp
+    src/RecommendationGenerator.cpp
 )
 
 target_include_directories(PasswordCore PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
 target_link_libraries(PasswordCore PRIVATE bcrypt)
 
 add_executable(PasswordSecuritySystem
-    main.cpp
-    ConsoleMenu.cpp
+    src/main.cpp
+    src/ConsoleMenu.cpp
 )
 
 target_link_libraries(PasswordSecuritySystem PRIVATE
@@ -31,7 +31,7 @@ target_link_libraries(PasswordSecuritySystem PRIVATE
 )
 
 configure_file(
-    ${CMAKE_CURRENT_SOURCE_DIR}/common_passwords.txt
+    ${CMAKE_CURRENT_SOURCE_DIR}/resources/common_passwords.txt
     ${CMAKE_CURRENT_BINARY_DIR}/common_passwords.txt
     COPYONLY
 )
@@ -56,7 +56,7 @@ if(BUILD_TESTING)
     endif()
 
     add_executable(PasswordTests
-        tests.cpp
+        tests/tests.cpp
     )
 
     target_link_libraries(PasswordTests PRIVATE
