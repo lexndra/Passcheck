@@ -9,7 +9,7 @@
 class PasswordGenerator
 {
 public:
-    PasswordGenerator() = default;
+    PasswordGenerator() =default;
 
     std::string Generate(
         const PasswordSettings& iSettings) const;

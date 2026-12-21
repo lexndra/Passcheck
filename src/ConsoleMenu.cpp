@@ -55,7 +55,6 @@ void ConsoleMenu::Run()
 void ConsoleMenu::ShowMainMenu() const
 {
     PrintSeparator();
-
     std::cout
         << "СИСТЕМА ГЕНЕРАЦИИ И ОЦЕНКИ НАДЁЖНОСТИ ПАРОЛЕЙ\n";
 

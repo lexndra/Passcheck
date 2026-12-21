@@ -5,7 +5,7 @@
 class PasswordSettings
 {
 public:
-    PasswordSettings() = default; // конструктор, который создаёт объект со стандартными настройками
+    PasswordSettings() = default; //конструктор, который создаёт объект со стандартными настройками
     //геттер
     int GetLength() const;
     bool IsLowercaseEnabled() const;

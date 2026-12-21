@@ -15,5 +15,7 @@ CMakeCache.txt
 .idea/
 .vs/
 
+build_fixed/
+
 .DS_Store
 Thumbs.db

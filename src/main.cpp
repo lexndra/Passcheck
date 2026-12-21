@@ -10,13 +10,13 @@ int main()
 {
     SetConsoleCP(CP_UTF8);
     SetConsoleOutputCP(CP_UTF8);
-
     try {
         ConsoleMenu menu;
         menu.Run();
-    } catch (const std::exception& iException) {
+    } catch (const std::exception& iException) 
+    {
         std::cerr << "Ошибка запуска программы: "
-                  << iException.what() << '\n';
+                  << iException.what()<< '\n';
 
         return EXIT_FAILURE;
     }

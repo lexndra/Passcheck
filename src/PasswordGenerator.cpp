@@ -167,9 +167,9 @@ std::size_t PasswordGenerator::GenerateRandomIndex(
 void PasswordGenerator::ShufflePassword(
     std::string& ioPassword)
 {
-    for (std::size_t i = ioPassword.size(); i > 1; --i) {
+    for (std::size_t i = ioPassword.size(); i>1;--i) {
         const std::size_t randomIndex = GenerateRandomIndex(i);
 
-        std::swap(ioPassword[i - 1], ioPassword[randomIndex]);
+        std::swap(ioPassword[i-1], ioPassword[randomIndex]);
     }
 }

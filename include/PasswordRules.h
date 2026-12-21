@@ -10,7 +10,7 @@ class IPasswordRule
 {
 public:
     virtual ~IPasswordRule() = default;
-
+    //чисто виртуальный метод
     virtual void Check(
         const std::string& iPassword,
         PasswordAnalysis& ioAnalysis) const = 0;

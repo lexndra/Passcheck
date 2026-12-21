@@ -42,7 +42,7 @@ void PasswordDictionary::LoadFile(
     std::string password;
 
     while (std::getline(file, password)) {
-        if (!password.empty() && password.back() == '\r') {
+        if (!password.empty() && password.back()=='\r') {
             password.pop_back();
         }
 
@@ -53,7 +53,7 @@ void PasswordDictionary::LoadFile(
 
     if (file.bad() || !file.eof()) {
         throw std::runtime_error(
-            "Не удалось прочитать словарь паролей: " + iFilePath);
+            "Не удалось прочитать словарь паролей: " +iFilePath);
     }
 
     if (_passwords.empty()) {

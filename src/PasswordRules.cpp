@@ -9,7 +9,7 @@ void LengthRule::Check(
     const std::string& iPassword,
     PasswordAnalysis& ioAnalysis) const
 {
-    ioAnalysis.length = iPassword.size();
+    ioAnalysis.length =iPassword.size();
 }
 
 void CompositionRule::Check(
@@ -18,18 +18,18 @@ void CompositionRule::Check(
 {
     ioAnalysis.lowercaseCount = 0;
     ioAnalysis.uppercaseCount = 0;
-    ioAnalysis.digitsCount = 0;
+    ioAnalysis.digitsCount= 0;
     ioAnalysis.specialCount = 0;
-    ioAnalysis.otherCount = 0;
+    ioAnalysis.otherCount =0;
 
     for (const char character : iPassword) {
-        if (character >= 'a' && character <= 'z') {
+        if (character>= 'a' && character <= 'z') {
             ++ioAnalysis.lowercaseCount;
-        } else if (character >= 'A' && character <= 'Z') {
+        } else if (character>= 'A' && character <= 'Z') {
             ++ioAnalysis.uppercaseCount;
         } else if (character >= '0' && character <= '9') {
             ++ioAnalysis.digitsCount;
-        } else if (character > ' ' && character <= '~') {
+        } else if (character > ' ' && character <='~') {
             ++ioAnalysis.specialCount;
         } else {
             ++ioAnalysis.otherCount;
@@ -42,15 +42,13 @@ void DiversityRule::Check(
     PasswordAnalysis& ioAnalysis) const
 {
     const std::unordered_set<char> uniqueCharacters(
-        iPassword.begin(), iPassword.end());
+        iPassword.begin(),iPassword.end());
 
-    ioAnalysis.uniqueCount = uniqueCharacters.size();
-    ioAnalysis.diversity = 0.0;
-
+    ioAnalysis.uniqueCount=uniqueCharacters.size();
+    ioAnalysis.diversity=0.0;
     if (!iPassword.empty()) {
         ioAnalysis.diversity =
-            static_cast<double>(ioAnalysis.uniqueCount) /
-            iPassword.size();
+            static_cast<double>(ioAnalysis.uniqueCount) /iPassword.size();
     }
 }
 
@@ -58,15 +56,15 @@ void RepetitionRule::Check(
     const std::string& iPassword,
     PasswordAnalysis& ioAnalysis) const
 {
-    ioAnalysis.hasRepetitions = false;
+    ioAnalysis.hasRepetitions=false;
 
-    std::size_t repetitionCount = 1;
+    std::size_t repetitionCount=1;
 
-    for (std::size_t i = 1; i < iPassword.size(); ++i) {
+    for (std::size_t i =1; i < iPassword.size(); ++i) {
         if (iPassword[i] == iPassword[i - 1]) {
             ++repetitionCount;
         } else {
-            repetitionCount = 1;
+            repetitionCount= 1;
         }
 
         if (repetitionCount >= _minRepetitionLength) {
@@ -159,11 +157,11 @@ bool DateRule::ContainsYear(
 bool DateRule::ContainsDate(
     const std::string& iPassword)
 {
-    // DDMMYYYY, DD.MM.YYYY, DD-MM-YYYY, DD/MM/YYYY.
+    // DDMMYYYY, DD.MM.YYYY, DD-MM-YYYY, DD/MM/YYYY
     static const std::regex dayFirstPattern(
         R"((^|[^0-9])([0-9]{2})([./-]?)([0-9]{2})\3([0-9]{4})(?![0-9]))");
 
-    // YYYYMMDD, YYYY.MM.DD, YYYY-MM-DD, YYYY/MM/DD.
+    // YYYYMMDD, YYYY.MM.DD, YYYY-MM-DD, YYYY/MM/DD
     static const std::regex yearFirstPattern(
         R"((^|[^0-9])([0-9]{4})([./-]?)([0-9]{2})\3([0-9]{2})(?![0-9]))");
 
@@ -226,9 +224,9 @@ bool DateRule::IsValidDate(
     constexpr int leapCenturyDivisor = 400;
 
     const bool isLeapYear =
-        iYear % leapCenturyDivisor == 0 ||
-        (iYear % leapYearDivisor == 0 &&
-         iYear % centuryDivisor != 0);
+        iYear % leapCenturyDivisor==0 ||
+        (iYear % leapYearDivisor==0 &&
+         iYear % centuryDivisor!= 0);
 
     int maxDay = daysInMonth[iMonth - 1];
 
