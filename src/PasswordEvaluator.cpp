@@ -20,8 +20,7 @@ PasswordEvaluator::PasswordEvaluator(
 
 PasswordEvaluator::~PasswordEvaluator() = default;
 
-PasswordAnalysis PasswordEvaluator::Evaluate(
-    const std::string& iPassword) const
+PasswordAnalysis PasswordEvaluator::Evaluate(const std::string& iPassword) const
 {
     ValidatePassword(iPassword);
 
@@ -52,7 +51,7 @@ void PasswordEvaluator::ValidatePassword(
     for (const char character : iPassword) {
         if (character < minCharacter || character > maxCharacter) {
             throw std::invalid_argument(
-                "Password must contain printable ASCII characters");
+                "Пароль может содержать только ASCII-символы");
         }
     }
 }

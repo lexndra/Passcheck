@@ -29,7 +29,7 @@ void CompositionRule::Check(
             ++ioAnalysis.uppercaseCount;
         } else if (character >= '0' && character <= '9') {
             ++ioAnalysis.digitsCount;
-        } else if (character > ' ' && character <='~') {
+        } else if (character >' ' && character <='~') {
             ++ioAnalysis.specialCount;
         } else {
             ++ioAnalysis.otherCount;
@@ -222,7 +222,6 @@ bool DateRule::IsValidDate(
     constexpr int leapYearDivisor = 4;
     constexpr int centuryDivisor = 100;
     constexpr int leapCenturyDivisor = 400;
-
     const bool isLeapYear =
         iYear % leapCenturyDivisor==0 ||
         (iYear % leapYearDivisor==0 &&

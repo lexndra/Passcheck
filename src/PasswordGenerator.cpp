@@ -141,12 +141,9 @@ std::size_t PasswordGenerator::GenerateRandomIndex(
     if (iUpperBound == 0 || iUpperBound > randomRange) {
         throw std::invalid_argument("Недопустимый диапазон случайных индексов");
     }
-
-    const std::size_t limit =
-        randomRange - randomRange % iUpperBound;
+    const std::size_t limit = randomRange - randomRange % iUpperBound;
 
     unsigned char randomByte = 0;
-
     do {
         const NTSTATUS status = BCryptGenRandom(
             nullptr,
